@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="expensive.css">
+  <title>Document</title>
+</head>
+<body>
+  <div>
+    <h1>Expensive Tracker</h1>
+    <select id="options">
+      <option value="add">Add</option>
+      <option value="sub">Sub</option>
+    </select>
+    <input type="number" id="input" placeholder="enter your expenses  here..!">
+    <input type="text" id="input2" placeholder="enter your income reason here..!">
+    <button class="addbtn">Add</button>
+    <button class="showBal">Show</button>
+    <div>
+      <ul id="ul">
+
+      </ul>
+    </div>
+    <canvas id="expenseChart"></canvas>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="expensive.js"></script>
+</body>
+</html>

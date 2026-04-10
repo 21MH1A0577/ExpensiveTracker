@@ -1,0 +1,6 @@
+body{
+    background: linear-gradient(to right,pink,violet,rgb(202, 202, 135),pink);
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+}
