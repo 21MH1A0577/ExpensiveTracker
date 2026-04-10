@@ -1,17 +1,19 @@
 let expenses = [
-  {input2:'food',amount: 1500},
-  {input2: 'transport', amount: 800},
+  { reason: 'food', amount: 1500, time: new Date().toLocaleTimeString() },
+  { reason: 'transport', amount: 800, time: new Date().toLocaleTimeString() },
 ];
+
 const input = document.querySelector('#input');
 const input2 = document.querySelector('#input2');
 const showBal = document.querySelector('.showBal');
 const addbtn = document.querySelector('.addbtn');
 
 let totalBal = 7000;
-let labels = expenses.map(item => item.input2);
+let labels = expenses.map(item => `${item.reason} (${item.time})`);
 let data = expenses.map(item => item.amount);
 
 const ctx = document.getElementById("expenseChart").getContext("2d");
+
 const myChart = new Chart(ctx, {
   type: "bar",
   data: {
@@ -46,15 +48,23 @@ addbtn.addEventListener('click', () => {
     alert('Please fill in all fields');
     return;
   }
-  
+
   if (action === 'add') {
     totalBal += amount;
   } else {
     totalBal -= amount;
   }
-  labels.push(reason);
+
+  expenses.push({
+    reason: reason,
+    amount: amount,
+    time: timer
+  });
+
+  labels.push(`${reason} (${timer})`);
   data.push(amount);
-  myChart.update(); 
+
+  myChart.update();
 
   let li = document.createElement('li');
   li.textContent = `Amount: ${amount} Rs., Reason: ${reason}, Time: ${timer}`;
